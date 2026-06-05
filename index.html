@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>20busCAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --pink:#FF1493;--pink2:#ff4db3;--pink3:rgba(255,20,147,0.15);
+  --black:#000;--dark:#0d0d0d;--card:#161616;--card2:#1f1f1f;
+  --border:rgba(255,20,147,0.2);--text:#f5f5f5;--muted:#777;--muted2:#aaa;
+  --radius:16px;--radius-sm:10px;--green:#00e676;
+}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:'Outfit',sans-serif;color:var(--text)}
+#app{width:100%;max-width:420px;height:100vh;margin:0 auto;background:var(--black);overflow:hidden;position:relative;display:flex;flex-direction:column}
+
+/* SCREENS */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;background:var(--dark);padding-bottom:80px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:flex}
+.screen.slide-in{animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.screen.slide-out{animation:slideOut .3s ease forwards}
+@keyframes slideOut{from{transform:translateX(0)}to{transform:translateX(-30%)}}
+
+/* SPLASH */
+#splash{background:#000;align-items:center;justify-content:center;z-index:100;padding-bottom:0}
+.splash-logo{text-align:center;animation:fadeUp .8s ease .3s both}
+.splash-logo .num{font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--pink);line-height:1;display:block}
+.splash-logo .word{font-family:'Bebas Neue',sans-serif;font-size:80px;color:#fff;line-height:1;display:block}
+.splash-logo .word span{color:var(--pink)}
+.splash-tag{font-size:13px;color:var(--muted2);letter-spacing:3px;text-transform:uppercase;margin-top:12px;animation:fadeUp .8s ease .6s both}
+.splash-bar{width:160px;height:3px;background:var(--card2);border-radius:2px;margin-top:48px;overflow:hidden;animation:fadeUp .5s ease .8s both}
+.splash-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink2));border-radius:2px;animation:barFill 2s ease 1s forwards}
+@keyframes barFill{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;background:var(--dark);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,0.04)}
+.topbar-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--pink)}
+.topbar-logo em{color:#fff;font-style:normal}
+.topbar-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:50%;cursor:pointer;color:var(--muted2);font-size:18px}
+.topbar-title{font-size:16px;font-weight:600;color:var(--text)}
+.topbar-action{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:50%;cursor:pointer;color:var(--muted2);font-size:18px}
+
+/* BUTTON */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:50px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;padding:14px 24px}
+.btn-primary{background:var(--pink);color:#fff}
+.btn-primary:active{background:#cc0070;transform:scale(.98)}
+.btn-outline{background:transparent;color:var(--pink);border:1.5px solid var(--pink)}
+.btn-outline:active{background:var(--pink3)}
+.btn-full{width:100%}
+.btn-dark{background:var(--card2);color:var(--text)}
+.btn i{font-size:18px}
+
+/* INPUT */
+.input-group{margin-bottom:14px}
+.input-label{font-size:12px;font-weight:500;color:var(--muted2);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.input-wrap{position:relative}
+.input-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+.input-field{width:100%;background:var(--card);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:13px 14px 13px 42px;font-size:14px;font-family:'Outfit',sans-serif;color:var(--text);outline:none;transition:border-color .2s}
+.input-field:focus{border-color:var(--pink)}
+.input-field::placeholder{color:var(--muted)}
+.input-field.no-icon{padding-left:14px}
+select.input-field{appearance:none}
+textarea.input-field{min-height:80px;resize:none;padding-top:13px}
+
+/* AUTH SCREEN */
+.auth-hero{padding:40px 24px 24px;text-align:center}
+.auth-logo .n{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--pink);line-height:1}
+.auth-logo .b{font-family:'Bebas Neue',sans-serif;font-size:64px;color:#fff;line-height:1}
+.auth-logo .b span{color:var(--pink)}
+.auth-sub{font-size:13px;color:var(--muted2);margin-top:8px}
+.auth-tabs{display:flex;gap:4px;margin:0 24px 24px;background:var(--card);border-radius:50px;padding:4px}
+.auth-tab{flex:1;text-align:center;padding:10px;border-radius:50px;font-size:14px;font-weight:500;cursor:pointer;color:var(--muted);transition:all .2s}
+.auth-tab.active{background:var(--pink);color:#fff}
+.auth-form{padding:0 24px}
+.auth-divider{text-align:center;color:var(--muted);font-size:13px;margin:16px 0;position:relative}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:rgba(255,255,255,0.08)}
+.auth-divider::before{left:0}.auth-divider::after{right:0}
+.type-selector{display:flex;gap:10px;margin-bottom:18px}
+.type-opt{flex:1;background:var(--card);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.type-opt.active{border-color:var(--pink);background:var(--pink3)}
+.type-opt i{font-size:24px;color:var(--muted2);display:block;margin-bottom:6px}
+.type-opt.active i{color:var(--pink)}
+.type-opt span{font-size:13px;font-weight:500;color:var(--muted2)}
+.type-opt.active span{color:var(--text)}
+
+/* HOME SCREEN */
+.home-hero{margin:16px;background:var(--card);border-radius:20px;padding:20px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.home-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,20,147,0.2) 0%,transparent 70%)}
+.home-greet{font-size:13px;color:var(--muted2);margin-bottom:4px}
+.home-name{font-size:20px;font-weight:700;color:var(--text);margin-bottom:16px}
+.home-btn{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;border:none;border-radius:50px;padding:11px 20px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;cursor:pointer}
+.home-btn i{font-size:16px}
+.online-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.3);border-radius:50px;padding:5px 12px;font-size:12px;color:var(--green);font-weight:500}
+.online-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+.section-title{font-size:15px;font-weight:600;color:var(--text)}
+.section-link{font-size:13px;color:var(--pink);cursor:pointer}
+
+/* RIDE TYPES */
+.ride-types{display:flex;gap:10px;padding:0 16px 16px;overflow-x:auto;scrollbar-width:none}
+.ride-types::-webkit-scrollbar{display:none}
+.rtype{flex-shrink:0;background:var(--card);border:1.5px solid transparent;border-radius:var(--radius);padding:14px 12px;width:90px;text-align:center;cursor:pointer;transition:all .2s}
+.rtype.active{border-color:var(--pink);background:var(--pink3)}
+.rtype .emoji{font-size:26px;margin-bottom:6px}
+.rtype .rname{font-size:12px;font-weight:500;color:var(--muted2)}
+.rtype .rprice{font-size:11px;color:var(--muted);margin-top:2px}
+.rtype.active .rname{color:var(--text)}
+
+/* DRIVER CARD */
+.driver-list{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
+.driver-card{background:var(--card);border-radius:var(--radius);padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.driver-card:active,.driver-card.sel{border-color:var(--pink);background:rgba(255,20,147,0.06)}
+.drv-av{width:50px;height:50px;border-radius:50%;background:var(--card2);border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden}
+.drv-av img{width:100%;height:100%;object-fit:cover}
+.drv-inf{flex:1;min-width:0}
+.drv-name{font-size:14px;font-weight:600;color:var(--text)}
+.drv-car{font-size:12px;color:var(--muted2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drv-stars{display:flex;gap:2px;margin-top:5px}
+.drv-stars i{font-size:12px;color:var(--pink)}
+.drv-right{text-align:right;flex-shrink:0}
+.drv-dist{font-size:13px;font-weight:700;color:var(--pink)}
+.drv-eta{font-size:11px;color:var(--muted);margin-top:2px}
+.drv-status{font-size:11px;color:var(--green);margin-top:3px;font-weight:500}
+
+/* RIDE REQUEST SCREEN */
+.ride-form{padding:0 16px}
+.addr-block{background:var(--card);border-radius:var(--radius);padding:4px;margin-bottom:14px}
+.addr-row{display:flex;align-items:center;gap:10px;padding:12px}
+.addr-row+.addr-row{border-top:1px solid rgba(255,255,255,0.05)}
+.addr-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-g{background:var(--green)}.dot-p{background:var(--pink)}
+.addr-text{flex:1;font-size:14px}
+.addr-placeholder{color:var(--muted)}
+
+/* CONFIRM SCREEN */
+.confirm-card{margin:0 16px 14px;background:var(--card);border-radius:var(--radius);padding:18px;border:1px solid var(--border)}
+.confirm-drv{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.confirm-drv-av{width:60px;height:60px;border-radius:50%;background:var(--card2);border:2.5px solid var(--pink);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.confirm-drv-name{font-size:16px;font-weight:700;color:var(--text)}
+.confirm-drv-car{font-size:13px;color:var(--muted2);margin-top:3px}
+.confirm-drv-plate{display:inline-block;background:var(--card2);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;color:var(--text);margin-top:5px;font-family:monospace}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.info-row+.info-row{border-top:1px solid rgba(255,255,255,0.05)}
+.info-label{font-size:13px;color:var(--muted2)}
+.info-val{font-size:14px;font-weight:600;color:var(--text)}
+.info-val.pink{color:var(--pink)}
+.payment-opts{display:flex;gap:8px;margin-bottom:14px;padding:0 16px}
+.pay-opt{flex:1;background:var(--card);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.pay-opt.active{border-color:var(--pink);background:var(--pink3)}
+.pay-opt i{font-size:20px;color:var(--muted2);display:block;margin-bottom:4px}
+.pay-opt.active i{color:var(--pink)}
+.pay-opt span{font-size:11px;color:var(--muted2);font-weight:500}
+.pay-opt.active span{color:var(--text)}
+
+/* RECEIPT */
+.receipt{margin:0 16px;background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--border);text-align:center}
+.receipt-icon{width:64px;height:64px;border-radius:50%;background:rgba(0,230,118,0.1);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px}
+.receipt-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.receipt-sub{font-size:13px;color:var(--muted2);margin-bottom:20px}
+.receipt-amount{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--pink);line-height:1;margin-bottom:4px}
+.receipt-method{font-size:13px;color:var(--muted2)}
+
+/* CHAT */
+.chat-box{flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5}
+.msg.them{background:var(--card2);color:var(--text);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--pink);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg-time{font-size:10px;opacity:.6;margin-top:4px;text-align:right}
+.chat-input-bar{display:flex;gap:8px;padding:12px 16px;background:var(--dark);border-top:1px solid rgba(255,255,255,0.06);position:sticky;bottom:0}
+.chat-input{flex:1;background:var(--card);border:none;border-radius:50px;padding:12px 16px;font-size:14px;font-family:'Outfit',sans-serif;color:var(--text);outline:none}
+.chat-input::placeholder{color:var(--muted)}
+.chat-send{width:44px;height:44px;border-radius:50%;background:var(--pink);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+
+/* HISTORY */
+.hist-list{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
+.hist-item{background:var(--card);border-radius:var(--radius);padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.hist-icon{width:44px;height:44px;border-radius:50%;background:var(--pink3);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hist-inf{flex:1}
+.hist-dest{font-size:14px;font-weight:600;color:var(--text)}
+.hist-meta{font-size:12px;color:var(--muted2);margin-top:3px}
+.hist-price{font-size:15px;font-weight:700;color:var(--pink);flex-shrink:0}
+.hist-stars{display:flex;gap:2px;margin-top:4px}
+.hist-stars i{font-size:12px;color:var(--pink)}
+
+/* PROFILE */
+.profile-cover{padding:24px 20px;text-align:center;position:relative}
+.profile-cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,20,147,0.2) 0%,transparent 70%)}
+.pav{width:80px;height:80px;border-radius:50%;background:var(--card2);border:3px solid var(--pink);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px;position:relative;z-index:1}
+.pname{font-size:22px;font-weight:700;position:relative;z-index:1}
+.pphone{font-size:14px;color:var(--muted2);margin-top:4px;position:relative;z-index:1}
+.pstats{display:flex;gap:1px;margin:16px;background:rgba(255,255,255,0.05);border-radius:var(--radius);overflow:hidden}
+.pstat{flex:1;padding:14px 8px;text-align:center;background:var(--card)}
+.pstat-n{font-size:22px;font-weight:700;color:var(--pink)}
+.pstat-l{font-size:11px;color:var(--muted2);margin-top:2px}
+.menu-list{display:flex;flex-direction:column;gap:2px;padding:0 16px}
+.menu-item{background:var(--card);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .2s;margin-bottom:2px}
+.menu-item:active{background:var(--card2)}
+.menu-item-icon{width:36px;height:36px;border-radius:10px;background:var(--pink3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menu-item-icon i{font-size:18px;color:var(--pink)}
+.menu-item-txt{flex:1;font-size:14px;font-weight:500;color:var(--text)}
+.menu-item-sub{font-size:12px;color:var(--muted2);margin-top:2px}
+.menu-item .chev{color:var(--muted);font-size:16px}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:rgba(13,13,13,0.96);border-top:1px solid rgba(255,255,255,0.06);display:none;padding:8px 0 18px;z-index:50;backdrop-filter:blur(10px)}
+.bnav.visible{display:flex}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;opacity:.4;transition:opacity .2s;padding:4px 0}
+.bnav-item.active{opacity:1}
+.bnav-item i{font-size:22px;color:var(--pink)}
+.bnav-item span{font-size:10px;font-weight:500;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.7);z-index:80;display:none;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal-sheet{background:var(--card);border-radius:24px 24px 0 0;width:100%;padding:20px;animation:sheetUp .3s ease}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;margin:0 auto 20px}
+
+/* NOTIFICATIONS */
+.notif-list{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.notif-item{background:var(--card);border-radius:var(--radius);padding:14px;display:flex;gap:12px;border-left:3px solid var(--pink)}
+.notif-icon{width:40px;height:40px;border-radius:50%;background:var(--pink3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.notif-icon i{color:var(--pink)}
+.notif-title{font-size:14px;font-weight:600;color:var(--text)}
+.notif-body{font-size:13px;color:var(--muted2);margin-top:3px}
+.notif-time{font-size:11px;color:var(--muted);margin-top:5px}
+
+/* SUPPORT */
+.support-options{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.supp-item{background:var(--card);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.supp-icon{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--pink3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.supp-icon i{font-size:24px;color:var(--pink)}
+.supp-title{font-size:15px;font-weight:600;color:var(--text)}
+.supp-sub{font-size:13px;color:var(--muted2);margin-top:2px}
+
+/* DRIVER MODE */
+.driver-mode-banner{margin:16px;background:linear-gradient(135deg,#0d0d0d,#1a0012);border:1px solid var(--border);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.driver-mode-banner::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,20,147,0.3),transparent 70%)}
+.dm-label{font-size:12px;color:var(--pink);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.dm-status{font-size:18px;font-weight:700;color:var(--text);margin-bottom:12px}
+.dm-toggle{display:flex;align-items:center;gap:10px}
+.toggle-track{width:52px;height:28px;background:var(--card2);border-radius:14px;position:relative;cursor:pointer;transition:background .3s}
+.toggle-track.on{background:var(--pink)}
+.toggle-thumb{width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:left .3s;box-shadow:0 2px 4px rgba(0,0,0,0.3)}
+.toggle-track.on .toggle-thumb{left:27px}
+.toggle-label{font-size:14px;font-weight:500;color:var(--muted2)}
+
+.req-card{margin:0 16px 12px;background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid var(--border)}
+.req-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.req-pax-av{width:44px;height:44px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid var(--border);flex-shrink:0}
+.req-pax-name{font-size:15px;font-weight:600;color:var(--text)}
+.req-pax-note{font-size:12px;color:var(--muted2);margin-top:2px}
+.req-route{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.req-route-row{display:flex;align-items:center;gap:10px}
+.req-route-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.req-price-row{display:flex;align-items:center;justify-content:space-between}
+.req-price{font-size:20px;font-weight:700;color:var(--pink);font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.req-dist{font-size:13px;color:var(--muted2)}
+.req-actions{display:flex;gap:10px}
+.btn-accept{flex:1;background:var(--green);color:#000;border:none;border-radius:50px;padding:12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+.btn-reject{flex:1;background:var(--card2);color:var(--muted2);border:none;border-radius:50px;padding:12px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;cursor:pointer}
+
+/* EARNINGS */
+.earnings-card{margin:0 16px 14px;background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--border);text-align:center}
+.earn-amount{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--pink);line-height:1}
+.earn-label{font-size:13px;color:var(--muted2);margin-bottom:16px}
+.earn-grid{display:flex;gap:8px}
+.earn-stat{flex:1;background:var(--card2);border-radius:var(--radius-sm);padding:12px 8px;text-align:center}
+.earn-stat-n{font-size:18px;font-weight:700;color:var(--text)}
+.earn-stat-l{font-size:11px;color:var(--muted2);margin-top:2px}
+
+/* RATING MODAL */
+.stars-rate{display:flex;justify-content:center;gap:12px;margin:16px 0}
+.star-r{font-size:36px;cursor:pointer;transition:transform .15s}
+.star-r:active{transform:scale(1.3)}
+.star-r i{color:var(--muted)}
+.star-r.sel i{color:var(--pink)}
+
+/* TOASTS */
+.toast-container{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:340px}
+.toast{background:#fff;color:#111;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3);animation:toastIn .3s ease;pointer-events:all}
+.toast i{font-size:18px}
+.toast.success i{color:var(--green)}
+.toast.error i{color:#ff4444}
+.toast.info i{color:var(--pink)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- SPLASH -->
+<div class="screen active" id="splash">
+  <div class="splash-logo">
+    <span class="num">20</span>
+    <span class="word">BUS<span>CAR</span></span>
+  </div>
+  <div class="splash-tag">Seu transporte, do seu jeito</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- AUTH -->
+<div class="screen" id="auth">
+  <div class="auth-hero">
+    <div class="auth-logo"><div class="n">20</div><div class="b">BUS<span>CAR</span></div></div>
+    <div class="auth-sub">Bem-vindo de volta 👋</div>
+  </div>
+  <div class="auth-tabs">
+    <div class="auth-tab active" onclick="authTab('login')">Entrar</div>
+    <div class="auth-tab" onclick="authTab('register')">Cadastrar</div>
+  </div>
+  <div class="auth-form" id="auth-login-form">
+    <div class="input-group">
+      <div class="input-label">Telefone ou E-mail</div>
+      <div class="input-wrap"><i class="ti ti-user"></i><input class="input-field" placeholder="Seu telefone ou e-mail" id="login-email"/></div>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Senha</div>
+      <div class="input-wrap"><i class="ti ti-lock"></i><input class="input-field" type="password" placeholder="Sua senha" id="login-pass"/></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()"><i class="ti ti-login"></i> Entrar</button>
+    <div class="auth-divider" style="margin-top:16px">ou entre como</div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-outline" style="flex:1" onclick="quickLogin('passenger')"><i class="ti ti-user"></i> Passageiro</button>
+      <button class="btn btn-outline" style="flex:1" onclick="quickLogin('driver')"><i class="ti ti-steering-wheel"></i> Motorista</button>
+    </div>
+  </div>
+  <div class="auth-form" id="auth-reg-form" style="display:none">
+    <div class="type-selector">
+      <div class="type-opt active" id="reg-pass" onclick="regType('passenger')"><i class="ti ti-user"></i><span>Passageiro</span></div>
+      <div class="type-opt" id="reg-drv" onclick="regType('driver')"><i class="ti ti-steering-wheel"></i><span>Motorista</span></div>
+    </div>
+    <div class="input-group"><div class="input-label">Nome completo</div><div class="input-wrap"><i class="ti ti-user"></i><input class="input-field" placeholder="Seu nome" id="reg-name"/></div></div>
+    <div class="input-group"><div class="input-label">Telefone</div><div class="input-wrap"><i class="ti ti-phone"></i><input class="input-field" placeholder="(xx) xxxxx-xxxx" id="reg-phone"/></div></div>
+    <div class="input-group"><div class="input-label">E-mail</div><div class="input-wrap"><i class="ti ti-mail"></i><input class="input-field" placeholder="seu@email.com" id="reg-email"/></div></div>
+    <div class="input-group"><div class="input-label">Senha</div><div class="input-wrap"><i class="ti ti-lock"></i><input class="input-field" type="password" placeholder="Crie uma senha" id="reg-pass-f"/></div></div>
+    <div id="driver-extra" style="display:none">
+      <div class="input-group"><div class="input-label">Veículo</div><div class="input-wrap"><i class="ti ti-car"></i><input class="input-field" placeholder="Modelo e cor (ex: Gol Branco)" id="reg-car"/></div></div>
+      <div class="input-group"><div class="input-label">Placa</div><div class="input-wrap"><i class="ti ti-license"></i><input class="input-field" placeholder="ABC-1234" id="reg-plate"/></div></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doRegister()" style="margin-top:4px"><i class="ti ti-user-plus"></i> Cadastrar</button>
+  </div>
+</div>
+
+<!-- HOME PASSENGER -->
+<div class="screen" id="home-passenger">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div class="online-badge"><span class="online-dot"></span>Online</div>
+    <div class="topbar-action" onclick="go('notifications')"><i class="ti ti-bell"></i></div>
+  </div>
+  <div class="home-hero">
+    <div class="home-greet">Olá,</div>
+    <div class="home-name" id="home-pax-name">João Silva 👋</div>
+    <button class="home-btn" onclick="go('ride-request')"><i class="ti ti-car"></i> Solicitar corrida</button>
+  </div>
+  <div class="section-head"><span class="section-title">Tipo de corrida</span></div>
+  <div class="ride-types">
+    <div class="rtype active" onclick="selRType(this,'Buscar','8')">
+      <div class="emoji">🚗</div><div class="rname">Buscar</div><div class="rprice">a partir R$8</div>
+    </div>
+    <div class="rtype" onclick="selRType(this,'Van','15')">
+      <div class="emoji">🚐</div><div class="rname">Van</div><div class="rprice">a partir R$15</div>
+    </div>
+    <div class="rtype" onclick="selRType(this,'Moto','5')">
+      <div class="emoji">🏍️</div><div class="rname">Moto</div><div class="rprice">a partir R$5</div>
+    </div>
+    <div class="rtype" onclick="selRType(this,'Mulher','10')">
+      <div class="emoji">👩</div><div class="rname">Mulher</div><div class="rprice">a partir R$10</div>
+    </div>
+  </div>
+  <div class="section-head"><span class="section-title">Motoristas disponíveis</span><span class="section-link" onclick="go('ride-request')">Ver todos</span></div>
+  <div class="driver-list">
+    <div class="driver-card" onclick="go('ride-request')">
+      <div class="drv-av">👨</div>
+      <div class="drv-inf"><div class="drv-name">Carlos Silva</div><div class="drv-car">Gol Branco • ABC-1234</div><div class="drv-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div>
+      <div class="drv-right"><div class="drv-dist">300m</div><div class="drv-eta">~2 min</div><div class="drv-status">● Disponível</div></div>
+    </div>
+    <div class="driver-card" onclick="go('ride-request')">
+      <div class="drv-av">👩</div>
+      <div class="drv-inf"><div class="drv-name">Ana Ferreira</div><div class="drv-car">HB20 Prata • DEF-5678</div><div class="drv-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div></div>
+      <div class="drv-right"><div class="drv-dist">780m</div><div class="drv-eta">~5 min</div><div class="drv-status">● Disponível</div></div>
+    </div>
+    <div class="driver-card" onclick="go('ride-request')">
+      <div class="drv-av">👴</div>
+      <div class="drv-inf"><div class="drv-name">Marcos Costa</div><div class="drv-car">Uno Vermelho • GHI-9012</div><div class="drv-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half"></i></div></div>
+      <div class="drv-right"><div class="drv-dist">1.2km</div><div class="drv-eta">~7 min</div><div class="drv-status">● Disponível</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RIDE REQUEST -->
+<div class="screen" id="ride-request">
+  <div class="topbar">
+    <div class="topbar-back" onclick="goBack()"><i class="ti ti-arrow-left"></i></div>
+    <div class="topbar-title">Solicitar Corrida</div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="ride-form" style="padding-top:16px">
+    <div class="addr-block">
+      <div class="addr-row"><div class="addr-dot dot-g"></div><input class="input-field no-icon" style="background:transparent;border:none;padding:0;flex:1" placeholder="Ponto de embarque..." id="field-origin"/></div>
+      <div class="addr-row"><div class="addr-dot dot-p"></div><input class="input-field no-icon" style="background:transparent;border:none;padding:0;flex:1" placeholder="Seu destino..." id="field-dest"/></div>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Observações</div>
+      <div class="input-wrap"><i class="ti ti-notes"></i><textarea class="input-field" placeholder="Alguma observação para o motorista?" id="field-obs"></textarea></div>
+    </div>
+    <div class="section-head" style="padding:0 0 10px"><span class="section-title">Escolha um motorista</span></div>
+    <div class="driver-list" style="padding:0">
+      <div class="driver-card" id="drv1" onclick="selDriver(this,'Carlos Silva','Gol Branco','ABC-1234','(31) 99111-2233','5.0','8 min','R$ 12,50')">
+        <div class="drv-av">👨</div>
+        <div class="drv-inf"><div class="drv-name">Carlos Silva</div><div class="drv-car">Gol Branco • ABC-1234</div><div class="drv-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div>
+        <div class="drv-right"><div class="drv-dist">~8 min</div><div class="drv-eta" style="color:var(--pink);font-weight:600">R$12,50</div></div>
+      </div>
+      <div class="driver-card" id="drv2" onclick="selDriver(this,'Ana Ferreira','HB20 Prata','DEF-5678','(31) 99444-5566','4.8','5 min','R$ 14,00')">
+        <div class="drv-av">👩</div>
+        <div class="drv-inf"><div class="drv-name">Ana Ferreira</div><div class="drv-car">HB20 Prata • DEF-5678</div><div class="drv-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div></div>
+        <div class="drv-right"><div class="drv-dist">~5 min</div><div class="drv-eta" style="color:var(--pink);font-weight:600">R$14,00</div></div>
+      </div>
+      <div class="driver-card" id="drv3" onclick="selDriver(this,'Marcos Costa','Uno Vermelho','GHI-9012','(31) 99777-8899','4.6','12 min','R$ 11,00')">
+        <div class="drv-av">👴</div>
+        <div class="drv-inf"><div class="drv-name">Marcos Costa</div><div class="drv-car">Uno Vermelho • GHI-9012</div><div class="drv-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half"></i></div></div>
+        <div class="drv-right"><div class="drv-dist">~12 min</div><div class="drv-eta" style="color:var(--pink);font-weight:600">R$11,00</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px">
+    <button class="btn btn-primary btn-full" onclick="proceedToConfirm()"><i class="ti ti-arrow-right"></i> Continuar</button>
+  </div>
+</div>
+
+<!-- CONFIRM RIDE -->
+<div class="screen" id="confirm-ride">
+  <div class="topbar">
+    <div class="topbar-back" onclick="goBack()"><i class="ti ti-arrow-left"></i></div>
+    <div class="topbar-title">Confirmar Corrida</div>
+    <div style="width:36px"></div>
+  </div>
+  <div style="padding-top:16px">
+    <div class="confirm-card">
+      <div class="confirm-drv">
+        <div class="confirm-drv-av" id="conf-av">👨</div>
+        <div>
+          <div class="confirm-drv-name" id="conf-name">Carlos Silva</div>
+          <div class="confirm-drv-car" id="conf-car">Gol Branco</div>
+          <div class="confirm-drv-plate" id="conf-plate">ABC-1234</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <i class="ti ti-phone" style="color:var(--pink);font-size:16px"></i>
+            <span id="conf-phone" style="font-size:13px;color:var(--muted2)">(31) 99111-2233</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-row"><span class="info-label">Embarque</span><span class="info-val" id="conf-origin" style="max-width:60%;text-align:right;font-size:13px">-</span></div>
+      <div class="info-row"><span class="info-label">Destino</span><span class="info-val" id="conf-dest" style="max-width:60%;text-align:right;font-size:13px">-</span></div>
+      <div class="info-row"><span class="info-label">Chegada estimada</span><span class="info-val" id="conf-eta">8 min</span></div>
+      <div class="info-row"><span class="info-label">Valor estimado</span><span class="info-val pink" id="conf-price">R$ 12,50</span></div>
+    </div>
+    <div class="section-head" style="padding-bottom:10px"><span class="section-title">Forma de pagamento</span></div>
+    <div class="payment-opts">
+      <div class="pay-opt active" onclick="selPay(this)"><i class="ti ti-cash"></i><span>Dinheiro</span></div>
+      <div class="pay-opt" onclick="selPay(this)"><i class="ti ti-qrcode"></i><span>PIX</span></div>
+      <div class="pay-opt" onclick="selPay(this)"><i class="ti ti-credit-card"></i><span>Cartão</span></div>
+    </div>
+    <div style="padding:0 16px">
+      <button class="btn btn-primary btn-full" onclick="confirmRide()"><i class="ti ti-check"></i> Confirmar corrida</button>
+    </div>
+  </div>
+</div>
+
+<!-- RIDE ACTIVE -->
+<div class="screen" id="ride-active">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div class="online-badge"><span class="online-dot"></span>Em corrida</div>
+    <div style="width:36px"></div>
+  </div>
+  <div style="margin:16px;background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--border);text-align:center">
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:8px">Motorista a caminho</div>
+    <div style="font-size:48px;font-family:'Bebas Neue',sans-serif;color:var(--pink);letter-spacing:2px" id="countdown">8:00</div>
+    <div style="font-size:13px;color:var(--muted2)">tempo estimado de chegada</div>
+  </div>
+  <div class="confirm-card" style="margin-top:0">
+    <div class="confirm-drv">
+      <div class="confirm-drv-av" id="active-av">👨</div>
+      <div>
+        <div class="confirm-drv-name" id="active-name">Carlos Silva</div>
+        <div class="confirm-drv-car" id="active-car">Gol Branco</div>
+        <div class="confirm-drv-plate" id="active-plate">ABC-1234</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-dark" style="flex:1;gap:6px;padding:12px" onclick="go('chat')"><i class="ti ti-message" style="font-size:16px"></i> Chat</button>
+      <a id="call-btn" href="tel:+5531991112233" class="btn btn-outline" style="flex:1;gap:6px;padding:12px;text-decoration:none"><i class="ti ti-phone" style="font-size:16px"></i> Ligar</a>
+      <button class="btn btn-primary" style="flex:1;gap:6px;padding:12px" onclick="finishRide()"><i class="ti ti-flag" style="font-size:16px"></i> Finalizar</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT -->
+<div class="screen" id="receipt">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div style="width:36px"></div>
+  </div>
+  <div style="padding:16px">
+    <div class="receipt">
+      <div class="receipt-icon">✅</div>
+      <div class="receipt-title">Corrida Finalizada!</div>
+      <div class="receipt-sub">Obrigado por usar o 20busCAR</div>
+      <div class="receipt-amount" id="rec-amount">R$ 12,50</div>
+      <div class="receipt-method" id="rec-method">Pago em dinheiro</div>
+      <div style="margin:20px 0;border-top:1px dashed rgba(255,255,255,0.1);padding-top:16px">
+        <div class="info-row"><span class="info-label">Motorista</span><span class="info-val" id="rec-drv">Carlos Silva</span></div>
+        <div class="info-row"><span class="info-label">Veículo</span><span class="info-val" id="rec-car">Gol Branco</span></div>
+        <div class="info-row"><span class="info-label">Data</span><span class="info-val" id="rec-date">-</span></div>
+      </div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px">Avalie sua corrida</div>
+        <div class="stars-rate" id="stars-rate">
+          <div class="star-r" onclick="rateStar(1)"><i class="ti ti-star-filled" style="font-size:32px;color:var(--muted)"></i></div>
+          <div class="star-r" onclick="rateStar(2)"><i class="ti ti-star-filled" style="font-size:32px;color:var(--muted)"></i></div>
+          <div class="star-r" onclick="rateStar(3)"><i class="ti ti-star-filled" style="font-size:32px;color:var(--muted)"></i></div>
+          <div class="star-r" onclick="rateStar(4)"><i class="ti ti-star-filled" style="font-size:32px;color:var(--muted)"></i></div>
+          <div class="star-r" onclick="rateStar(5)"><i class="ti ti-star-filled" style="font-size:32px;color:var(--muted)"></i></div>
+        </div>
+        <textarea class="input-field no-icon" placeholder="Deixe um comentário (opcional)" style="margin-top:8px"></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="submitRating()"><i class="ti ti-send"></i> Enviar avaliação</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="screen" id="chat" style="padding-bottom:0">
+  <div class="topbar">
+    <div class="topbar-back" onclick="goBack()"><i class="ti ti-arrow-left"></i></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:34px;height:34px;border-radius:50%;background:var(--card2);border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;font-size:16px" id="chat-av">👨</div>
+      <div><div class="topbar-title" id="chat-name">Carlos Silva</div><div style="font-size:11px;color:var(--green)">online</div></div>
+    </div>
+    <a id="chat-call" href="tel:+5531991112233" style="text-decoration:none" class="topbar-action"><i class="ti ti-phone"></i></a>
+  </div>
+  <div class="chat-box" id="chat-box">
+    <div class="msg them">Olá! Estou a caminho, em breve chego! 🚗<div class="msg-time">14:32</div></div>
+    <div class="msg me">Ótimo! Estou na frente do portão.<div class="msg-time">14:33</div></div>
+  </div>
+  <div class="chat-input-bar">
+    <input class="chat-input" id="chat-input" placeholder="Mensagem..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button class="chat-send" onclick="sendMsg()"><i class="ti ti-send"></i></button>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="screen" id="history">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div class="topbar-title" style="font-size:14px;color:var(--muted2)">Histórico</div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="hist-list" id="hist-list" style="padding-top:16px"></div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen" id="profile">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="profile-cover">
+    <div class="pav" id="profile-av">🧍</div>
+    <div class="pname" id="profile-name">Usuário</div>
+    <div class="pphone" id="profile-phone">Carregando...</div>
+  </div>
+  <div class="pstats">
+    <div class="pstat"><div class="pstat-n" id="pstat-rides">0</div><div class="pstat-l">Corridas</div></div>
+    <div class="pstat"><div class="pstat-n" id="pstat-rating">5.0</div><div class="pstat-l">Avaliação</div></div>
+    <div class="pstat"><div class="pstat-n" id="pstat-spent">R$0</div><div class="pstat-l">Total</div></div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item" onclick="go('history')"><div class="menu-item-icon"><i class="ti ti-clock"></i></div><div style="flex:1"><div class="menu-item-txt">Histórico de corridas</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item"><div class="menu-item-icon"><i class="ti ti-credit-card"></i></div><div style="flex:1"><div class="menu-item-txt">Pagamento</div><div class="menu-item-sub">Dinheiro, PIX, Cartão</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item" onclick="go('notifications')"><div class="menu-item-icon"><i class="ti ti-bell"></i></div><div style="flex:1"><div class="menu-item-txt">Notificações</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item" onclick="go('support')"><div class="menu-item-icon"><i class="ti ti-help"></i></div><div style="flex:1"><div class="menu-item-txt">Suporte</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item" onclick="logout()" style="margin-top:8px"><div class="menu-item-icon" style="background:rgba(255,68,68,0.1)"><i class="ti ti-logout" style="color:#ff4444"></i></div><div class="menu-item-txt" style="color:#ff4444">Sair</div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="screen" id="notifications">
+  <div class="topbar">
+    <div class="topbar-back" onclick="goBack()"><i class="ti ti-arrow-left"></i></div>
+    <div class="topbar-title">Notificações</div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="notif-list" style="padding-top:16px">
+    <div class="notif-item"><div class="notif-icon"><i class="ti ti-car"></i></div><div><div class="notif-title">Corrida confirmada!</div><div class="notif-body">Carlos Silva aceitou sua corrida e está a caminho.</div><div class="notif-time">Agora mesmo</div></div></div>
+    <div class="notif-item" style="border-left-color:var(--green)"><div class="notif-icon" style="background:rgba(0,230,118,0.1)"><i class="ti ti-check" style="color:var(--green)"></i></div><div><div class="notif-title">Corrida finalizada</div><div class="notif-body">Sua última corrida foi concluída. Avalie o motorista!</div><div class="notif-time">Ontem, 18:30</div></div></div>
+    <div class="notif-item" style="border-left-color:#ffaa00"><div class="notif-icon" style="background:rgba(255,170,0,0.1)"><i class="ti ti-star-filled" style="color:#ffaa00"></i></div><div><div class="notif-title">Avaliação recebida</div><div class="notif-body">Você recebeu 5 estrelas na última corrida!</div><div class="notif-time">Ontem, 18:32</div></div></div>
+    <div class="notif-item"><div class="notif-icon"><i class="ti ti-speakerphone"></i></div><div><div class="notif-title">Promoção especial</div><div class="notif-body">Use o código BUS20 e ganhe R$5 na próxima corrida!</div><div class="notif-time">3 dias atrás</div></div></div>
+  </div>
+</div>
+
+<!-- SUPPORT -->
+<div class="screen" id="support">
+  <div class="topbar">
+    <div class="topbar-back" onclick="goBack()"><i class="ti ti-arrow-left"></i></div>
+    <div class="topbar-title">Suporte</div>
+    <div style="width:36px"></div>
+  </div>
+  <div style="padding:16px 16px 0;text-align:center">
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:20px">Como podemos te ajudar?</div>
+  </div>
+  <div class="support-options">
+    <div class="supp-item" onclick="toast('Em breve você será atendido!','info')"><div class="supp-icon"><i class="ti ti-message-dots"></i></div><div><div class="supp-title">Chat ao vivo</div><div class="supp-sub">Fale com nossa equipe agora</div></div></div>
+    <a class="supp-item" href="tel:+553199999999" style="text-decoration:none"><div class="supp-icon"><i class="ti ti-phone"></i></div><div><div class="supp-title">Ligar para suporte</div><div class="supp-sub">(31) 9 9999-9999</div></div></a>
+    <a class="supp-item" href="https://wa.me/5531999999999" style="text-decoration:none"><div class="supp-icon" style="background:rgba(0,200,83,0.1)"><i class="ti ti-brand-whatsapp" style="color:#00c853"></i></div><div><div class="supp-title">WhatsApp</div><div class="supp-sub">Suporte via WhatsApp</div></div></a>
+    <div class="supp-item" onclick="toast('Abrindo central de ajuda...','info')"><div class="supp-icon"><i class="ti ti-book"></i></div><div><div class="supp-title">Central de ajuda</div><div class="supp-sub">Perguntas frequentes e tutoriais</div></div></div>
+    <div class="supp-item" onclick="toast('Denúncia enviada!','success')"><div class="supp-icon" style="background:rgba(255,68,68,0.1)"><i class="ti ti-alert-triangle" style="color:#ff4444"></i></div><div><div class="supp-title">Reportar problema</div><div class="supp-sub">Relatar ocorrência em corrida</div></div></div>
+  </div>
+</div>
+
+<!-- DRIVER HOME -->
+<div class="screen" id="home-driver">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div class="online-badge" id="drv-badge"><span class="online-dot"></span>Online</div>
+    <div class="topbar-action" onclick="go('notifications')"><i class="ti ti-bell"></i></div>
+  </div>
+  <div class="driver-mode-banner">
+    <div class="dm-label">Modo motorista</div>
+    <div class="dm-status" id="drv-status-label">Você está disponível</div>
+    <div class="dm-toggle">
+      <div class="toggle-track on" id="drv-toggle" onclick="toggleOnline()"><div class="toggle-thumb"></div></div>
+      <span class="toggle-label" id="drv-toggle-label">Online</span>
+    </div>
+  </div>
+  <div class="earnings-card">
+    <div class="earn-label">Ganhos de hoje</div>
+    <div class="earn-amount">R$ 87,50</div>
+    <div class="earn-grid">
+      <div class="earn-stat"><div class="earn-stat-n">7</div><div class="earn-stat-l">Corridas</div></div>
+      <div class="earn-stat"><div class="earn-stat-n">4.9</div><div class="earn-stat-l">Avaliação</div></div>
+      <div class="earn-stat"><div class="earn-stat-n">4h</div><div class="earn-stat-l">Online</div></div>
+    </div>
+  </div>
+  <div class="section-head"><span class="section-title">Solicitações recebidas</span></div>
+  <div id="req-list">
+    <div class="req-card">
+      <div class="req-header">
+        <div class="req-pax-av">👩</div>
+        <div><div class="req-pax-name">Maria Souza</div><div class="req-pax-note">Passageira • ⭐ 4.9</div></div>
+        <div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--muted2)">há 1 min</div></div>
+      </div>
+      <div class="req-route">
+        <div class="req-route-row"><div class="req-route-dot dot-g"></div><span style="font-size:13px;color:var(--muted2)">Rua das Flores, 200 - Centro</span></div>
+        <div class="req-route-row"><div class="req-route-dot dot-p"></div><span style="font-size:13px;color:var(--muted2)">Shopping Nova Lima</span></div>
+      </div>
+      <div class="req-price-row" style="margin-bottom:12px"><span class="req-price">R$ 18,00</span><span class="req-dist">3.5 km</span></div>
+      <div class="req-actions">
+        <button class="btn-accept" onclick="acceptRide(this)">✓ Aceitar</button>
+        <button class="btn-reject" onclick="rejectRide(this)">✗ Recusar</button>
+      </div>
+    </div>
+    <div class="req-card">
+      <div class="req-header">
+        <div class="req-pax-av">👦</div>
+        <div><div class="req-pax-name">Lucas Andrade</div><div class="req-pax-note">Passageiro • ⭐ 4.7</div></div>
+        <div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--muted2)">há 3 min</div></div>
+      </div>
+      <div class="req-route">
+        <div class="req-route-row"><div class="req-route-dot dot-g"></div><span style="font-size:13px;color:var(--muted2)">Av. Brasil, 1450 - Bairro Alto</span></div>
+        <div class="req-route-row"><div class="req-route-dot dot-p"></div><span style="font-size:13px;color:var(--muted2)">Hospital Regional</span></div>
+      </div>
+      <div class="req-price-row" style="margin-bottom:12px"><span class="req-price">R$ 24,00</span><span class="req-dist">5.2 km</span></div>
+      <div class="req-actions">
+        <button class="btn-accept" onclick="acceptRide(this)">✓ Aceitar</button>
+        <button class="btn-reject" onclick="rejectRide(this)">✗ Recusar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRIVER HISTORY -->
+<div class="screen" id="driver-history">
+  <div class="topbar">
+    <div class="topbar-logo">20<em>BUS</em>CAR</div>
+    <div class="topbar-title" style="font-size:14px;color:var(--muted2)">Minhas viagens</div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="hist-list" style="padding-top:16px">
+    <div class="hist-item"><div class="hist-icon">🚗</div><div class="hist-inf"><div class="hist-dest">Shopping Nova Lima</div><div class="hist-meta">Maria Souza • Hoje 14:30</div><div class="hist-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div><div class="hist-price">R$18,00</div></div>
+    <div class="hist-item"><div class="hist-icon">🚗</div><div class="hist-inf"><div class="hist-dest">UPA Central</div><div class="hist-meta">Pedro Lima • Hoje 12:10</div><div class="hist-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div></div><div class="hist-price">R$14,00</div></div>
+    <div class="hist-item"><div class="hist-icon">🚗</div><div class="hist-inf"><div class="hist-dest">Terminal Rodoviário</div><div class="hist-meta">Ana Oliveira • Ontem 09:00</div><div class="hist-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div><div class="hist-price">R$28,00</div></div>
+  </div>
+</div>
+
+<!-- DRIVER PROFILE -->
+<div class="screen" id="driver-profile">
+  <div class="topbar"><div class="topbar-logo">20<em>BUS</em>CAR</div><div style="width:36px"></div></div>
+  <div class="profile-cover">
+    <div class="pav">🧑‍✈️</div>
+    <div class="pname" id="drv-profile-name">Carlos Silva</div>
+    <div class="pphone">(31) 99111-2233</div>
+    <div style="margin-top:8px;display:flex;justify-content:center;gap:6px;position:relative;z-index:1">
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:5px 12px;font-size:12px;color:var(--muted2)">🚗 Gol Branco</div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:5px 12px;font-size:13px;font-weight:600;font-family:monospace;color:var(--text)" id="drv-profile-plate">ABC-1234</div>
+    </div>
+  </div>
+  <div class="pstats">
+    <div class="pstat"><div class="pstat-n">127</div><div class="pstat-l">Corridas</div></div>
+    <div class="pstat"><div class="pstat-n">4.9</div><div class="pstat-l">Avaliação</div></div>
+    <div class="pstat"><div class="pstat-n">R$2.8k</div><div class="pstat-l">Total</div></div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item" onclick="go('driver-history')"><div class="menu-item-icon"><i class="ti ti-clock"></i></div><div style="flex:1"><div class="menu-item-txt">Histórico de viagens</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item"><div class="menu-item-icon"><i class="ti ti-cash"></i></div><div style="flex:1"><div class="menu-item-txt">Ganhos</div><div class="menu-item-sub">R$ 2.845,00 total</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item"><div class="menu-item-icon"><i class="ti ti-car"></i></div><div style="flex:1"><div class="menu-item-txt">Meu veículo</div><div class="menu-item-sub">Gol Branco • ABC-1234</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item" onclick="go('support')"><div class="menu-item-icon"><i class="ti ti-help"></i></div><div style="flex:1"><div class="menu-item-txt">Suporte</div></div><i class="ti ti-chevron-right chev"></i></div>
+    <div class="menu-item" onclick="logout()" style="margin-top:8px"><div class="menu-item-icon" style="background:rgba(255,68,68,0.1)"><i class="ti ti-logout" style="color:#ff4444"></i></div><div class="menu-item-txt" style="color:#ff4444">Sair</div></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV PASSENGER -->
+<nav class="bnav" id="bnav-passenger">
+  <div class="bnav-item active" id="bnav-p-home" onclick="paxNav('home-passenger','p-home')"><i class="ti ti-home"></i><span>Início</span></div>
+  <div class="bnav-item" id="bnav-p-ride" onclick="paxNav('ride-request','p-ride')"><i class="ti ti-car"></i><span>Corrida</span></div>
+  <div class="bnav-item" id="bnav-p-hist" onclick="paxNav('history','p-hist')"><i class="ti ti-clock"></i><span>Histórico</span></div>
+  <div class="bnav-item" id="bnav-p-prof" onclick="paxNav('profile','p-prof')"><i class="ti ti-user"></i><span>Perfil</span></div>
+</nav>
+
+<!-- BOTTOM NAV DRIVER -->
+<nav class="bnav" id="bnav-driver">
+  <div class="bnav-item active" id="bnav-d-home" onclick="drvNav('home-driver','d-home')"><i class="ti ti-home"></i><span>Início</span></div>
+  <div class="bnav-item" id="bnav-d-hist" onclick="drvNav('driver-history','d-hist')"><i class="ti ti-clock"></i><span>Viagens</span></div>
+  <div class="bnav-item" id="bnav-d-prof" onclick="drvNav('driver-profile','d-prof')"><i class="ti ti-user"></i><span>Perfil</span></div>
+</nav>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-sheet" onclick="event.stopPropagation()" id="modal-sheet">
+    <div class="modal-handle"></div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+/* ========== STATE ========== */
+const state = {
+  user: null,
+  userType: 'passenger',
+  selectedDriver: {name:'Carlos Silva',car:'Gol Branco',plate:'ABC-1234',phone:'(31) 99111-2233',eta:'8 min',price:'R$ 12,50',av:'👨'},
+  selectedPayment: 'Dinheiro',
+  rides: JSON.parse(localStorage.getItem('rides20bc')||'[]'),
+  histStack: [],
+  currentScreen: 'splash',
+  driverOnline: true,
+  rating: 0
+};
+
+/* ========== NAVIGATION ========== */
+function go(id) {
+  const cur = document.querySelector('.screen.active');
+  if(cur) { state.histStack.push(cur.id); cur.classList.remove('active'); }
+  const next = document.getElementById(id);
+  if(next) { next.classList.add('active','slide-in'); setTimeout(()=>next.classList.remove('slide-in'),300); }
+  state.currentScreen = id;
+  updateNav(id);
+}
+function goBack() {
+  if(!state.histStack.length) return;
+  const prev = state.histStack.pop();
+  const cur = document.querySelector('.screen.active');
+  if(cur) cur.classList.remove('active');
+  const prevEl = document.getElementById(prev);
+  if(prevEl) prevEl.classList.add('active');
+  state.currentScreen = prev;
+  updateNav(prev);
+}
+function updateNav(id) {
+  const isDriver = state.userType === 'driver';
+  document.getElementById('bnav-passenger').classList.toggle('visible', !isDriver && !['splash','auth'].includes(id));
+  document.getElementById('bnav-driver').classList.toggle('visible', isDriver && !['splash','auth'].includes(id));
+}
+
+/* ========== AUTH ========== */
+let regTypeVal = 'passenger';
+function authTab(t) {
+  document.querySelectorAll('.auth-tab').forEach((el,i)=>el.classList.toggle('active',i===(t==='login'?0:1)));
+  document.getElementById('auth-login-form').style.display = t==='login'?'block':'none';
+  document.getElementById('auth-reg-form').style.display = t==='register'?'block':'none';
+}
+function regType(t) {
+  regTypeVal = t;
+  document.getElementById('reg-pass').classList.toggle('active',t==='passenger');
+  document.getElementById('reg-drv').classList.toggle('active',t==='driver');
+  document.getElementById('driver-extra').style.display = t==='driver'?'block':'none';
+}
+function quickLogin(type) {
+  state.userType = type;
+  state.user = type==='passenger'
+    ? {name:'João Silva',phone:'(31) 99000-1234',type:'passenger'}
+    : {name:'Carlos Silva',phone:'(31) 99111-2233',type:'driver',car:'Gol Branco',plate:'ABC-1234'};
+  afterLogin();
+}
+function doLogin() {
+  const e = document.getElementById('login-email').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if(!e||!p){toast('Preencha todos os campos','error');return;}
+  state.user = {name:'Usuário 20busCAR',phone:'(31) 99000-0000',type:'passenger'};
+  state.userType = 'passenger';
+  afterLogin();
+}
+function doRegister() {
+  const n = document.getElementById('reg-name').value.trim();
+  const ph = document.getElementById('reg-phone').value.trim();
+  const em = document.getElementById('reg-email').value.trim();
+  const ps = document.getElementById('reg-pass-f').value;
+  if(!n||!ph||!em||!ps){toast('Preencha todos os campos','error');return;}
+  state.user = {name:n,phone:ph,email:em,type:regTypeVal};
+  if(regTypeVal==='driver'){
+    state.user.car = document.getElementById('reg-car').value||'Veículo';
+    state.user.plate = document.getElementById('reg-plate').value||'XXX-0000';
+  }
+  state.userType = regTypeVal;
+  toast('Cadastro realizado com sucesso!','success');
+  afterLogin();
+}
+function afterLogin() {
+  const u = state.user;
+  document.getElementById('home-pax-name').textContent = (u.name||'Usuário') + ' 👋';
+  document.getElementById('profile-name').textContent = u.name||'Usuário';
+  document.getElementById('profile-phone').textContent = u.phone||'-';
+  document.getElementById('profile-av').textContent = state.userType==='passenger'?'🧍':'🧑‍✈️';
+  if(state.userType==='driver'){
+    document.getElementById('drv-profile-name').textContent = u.name||'Motorista';
+    if(u.plate) document.getElementById('drv-profile-plate').textContent = u.plate;
+  }
+  renderHistory();
+  state.histStack = [];
+  document.querySelector('.screen.active')?.classList.remove('active');
+  const home = state.userType==='driver'?'home-driver':'home-passenger';
+  document.getElementById(home).classList.add('active');
+  state.currentScreen = home;
+  updateNav(home);
+}
+function logout() {
+  state.user = null; state.histStack = [];
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('auth').classList.add('active');
+  document.getElementById('bnav-passenger').classList.remove('visible');
+  document.getElementById('bnav-driver').classList.remove('visible');
+}
+
+/* ========== RIDE FLOW ========== */
+let selDriverEl = null;
+function selRType(el) {
+  document.querySelectorAll('.rtype').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+}
+function selDriver(el,name,car,plate,phone,rating,eta,price) {
+  document.querySelectorAll('.driver-card').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  state.selectedDriver = {name,car,plate,phone,eta,price,av:el.querySelector('.drv-av').textContent};
+}
+function proceedToConfirm() {
+  const o = document.getElementById('field-origin').value.trim();
+  const d = document.getElementById('field-dest').value.trim();
+  if(!o){toast('Informe o ponto de embarque','error');return;}
+  if(!d){toast('Informe o destino','error');return;}
+  const drv = state.selectedDriver;
+  document.getElementById('conf-av').textContent = drv.av;
+  document.getElementById('conf-name').textContent = drv.name;
+  document.getElementById('conf-car').textContent = drv.car;
+  document.getElementById('conf-plate').textContent = drv.plate;
+  document.getElementById('conf-phone').textContent = drv.phone;
+  document.getElementById('conf-origin').textContent = o;
+  document.getElementById('conf-dest').textContent = d;
+  document.getElementById('conf-eta').textContent = drv.eta;
+  document.getElementById('conf-price').textContent = drv.price;
+  go('confirm-ride');
+}
+function selPay(el) {
+  document.querySelectorAll('.pay-opt').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+  state.selectedPayment = el.querySelector('span').textContent;
+}
+function confirmRide() {
+  const drv = state.selectedDriver;
+  document.getElementById('active-av').textContent = drv.av;
+  document.getElementById('active-name').textContent = drv.name;
+  document.getElementById('active-car').textContent = drv.car;
+  document.getElementById('active-plate').textContent = drv.plate;
+  document.getElementById('chat-av').textContent = drv.av;
+  document.getElementById('chat-name').textContent = drv.name;
+  document.getElementById('call-btn').href = 'tel:+55'+drv.phone.replace(/\D/g,'');
+  toast('Corrida confirmada! Motorista a caminho 🚗','success');
+  go('ride-active');
+  startCountdown();
+}
+let cdInterval = null;
+function startCountdown() {
+  let secs = 480;
+  clearInterval(cdInterval);
+  cdInterval = setInterval(()=>{
+    secs--;
+    const m = Math.floor(secs/60), s = secs%60;
+    document.getElementById('countdown').textContent = m+':'+(s<10?'0':'')+s;
+    if(secs<=0){clearInterval(cdInterval);document.getElementById('countdown').textContent='Chegou!';}
+  },1000);
+}
+function finishRide() {
+  clearInterval(cdInterval);
+  const drv = state.selectedDriver;
+  const o = document.getElementById('field-origin').value||'Embarque';
+  const d = document.getElementById('field-dest').value||'Destino';
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('pt-BR')+' '+now.toHours();
+  document.getElementById('rec-amount').textContent = drv.price;
+  document.getElementById('rec-method').textContent = 'Pago em '+state.selectedPayment;
+  document.getElementById('rec-drv').textContent = drv.name;
+  document.getElementById('rec-car').textContent = drv.car;
+  document.getElementById('rec-date').textContent = now.toLocaleDateString('pt-BR')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  state.rides.unshift({dest:d,origin:o,driver:drv.name,price:drv.price,date:now.toLocaleDateString('pt-BR')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),rating:0});
+  localStorage.setItem('rides20bc',JSON.stringify(state.rides));
+  renderHistory();
+  updateProfileStats();
+  go('receipt');
+}
+function rateStar(n) {
+  state.rating = n;
+  document.querySelectorAll('.star-r').forEach((el,i)=>{
+    el.querySelector('i').style.color = i<n ? 'var(--pink)' : 'var(--muted)';
+  });
+}
+function submitRating() {
+  if(!state.rating){toast('Selecione uma avaliação','error');return;}
+  toast('Obrigado pela avaliação! ⭐','success');
+  setTimeout(()=>{
+    state.histStack = [];
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('home-passenger').classList.add('active');
+    state.currentScreen = 'home-passenger';
+    updateNav('home-passenger');
+    state.rating = 0;
+    document.querySelectorAll('.star-r i').forEach(i=>i.style.color='var(--muted)');
+    document.getElementById('field-origin').value='';
+    document.getElementById('field-dest').value='';
+    document.getElementById('field-obs').value='';
+    document.querySelectorAll('.driver-card').forEach(e=>e.classList.remove('sel'));
+  },1500);
+}
+
+/* ========== HISTORY ========== */
+function renderHistory() {
+  const el = document.getElementById('hist-list');
+  if(!el) return;
+  if(!state.rides.length){el.innerHTML='<div style="text-align:center;color:var(--muted);padding:40px 20px;font-size:14px">Nenhuma corrida ainda.<br>Solicite sua primeira corrida!</div>';return;}
+  el.innerHTML = state.rides.map(r=>`
+    <div class="hist-item">
+      <div class="hist-icon">🚗</div>
+      <div class="hist-inf">
+        <div class="hist-dest">${r.dest}</div>
+        <div class="hist-meta">${r.driver} • ${r.date}</div>
+        <div class="hist-stars">${'<i class="ti ti-star-filled"></i>'.repeat(r.rating||5)}</div>
+      </div>
+      <div class="hist-price">${r.price}</div>
+    </div>`).join('');
+}
+function updateProfileStats() {
+  const total = state.rides.reduce((a,r)=>a+parseFloat(r.price.replace('R$','').replace(',','.')),0);
+  document.getElementById('pstat-rides').textContent = state.rides.length;
+  document.getElementById('pstat-spent').textContent = 'R$'+total.toFixed(0);
+}
+
+/* ========== DRIVER ACTIONS ========== */
+function toggleOnline() {
+  state.driverOnline = !state.driverOnline;
+  const t = document.getElementById('drv-toggle');
+  const l = document.getElementById('drv-toggle-label');
+  const s = document.getElementById('drv-status-label');
+  const b = document.getElementById('drv-badge');
+  t.classList.toggle('on', state.driverOnline);
+  l.textContent = state.driverOnline ? 'Online' : 'Offline';
+  s.textContent = state.driverOnline ? 'Você está disponível' : 'Você está offline';
+  b.innerHTML = state.driverOnline
+    ? '<span class="online-dot" style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;display:inline-block"></span> Online'
+    : '⏸ Offline';
+  toast(state.driverOnline ? 'Você está online!' : 'Você ficou offline', state.driverOnline?'success':'info');
+}
+function acceptRide(btn) {
+  const card = btn.closest('.req-card');
+  const dest = card.querySelectorAll('.req-route-row')[1].querySelector('span').textContent;
+  card.style.animation = 'slideIn .3s ease reverse';
+  setTimeout(()=>card.remove(), 280);
+  toast('Corrida aceita! Indo buscar o passageiro 🚗','success');
+}
+function rejectRide(btn) {
+  const card = btn.closest('.req-card');
+  card.style.opacity = '0.3';
+  setTimeout(()=>card.remove(), 300);
+  toast('Corrida recusada','info');
+}
+
+/* ========== CHAT ========== */
+function sendMsg() {
+  const inp = document.getElementById('chat-input');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  const box = document.getElementById('chat-box');
+  const now = new Date();
+  const t = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  box.innerHTML += `<div class="msg me">${txt}<div class="msg-time">${t}</div></div>`;
+  inp.value = '';
+  box.scrollTop = box.scrollHeight;
+  setTimeout(()=>{
+    const replies = ['Ok! Já estou chegando 🚗','Entendido!','Certo, em breve chego!','👍'];
+    box.innerHTML += `<div class="msg them">${replies[Math.floor(Math.random()*replies.length)]}<div class="msg-time">${t}</div></div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 1200);
+}
+
+/* ========== TOAST ========== */
+function toast(msg, type='info') {
+  const icons = {success:'ti-circle-check',error:'ti-alert-circle',info:'ti-info-circle'};
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="ti ${icons[type]||'ti-info-circle'}"></i>${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(-8px)';t.style.transition='.3s';setTimeout(()=>t.remove(),300);}, 2800);
+}
+
+/* ========== MODAL ========== */
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+
+/* ========== PAX NAV ========== */
+function paxNav(screen, key) {
+  state.histStack = [];
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(screen).classList.add('active');
+  document.querySelectorAll('#bnav-passenger .bnav-item').forEach(e=>e.classList.remove('active'));
+  document.getElementById('bnav-p-'+key.split('-')[1]).classList.add('active');
+  state.currentScreen = screen;
+}
+function drvNav(screen, key) {
+  state.histStack = [];
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(screen).classList.add('active');
+  document.querySelectorAll('#bnav-driver .bnav-item').forEach(e=>e.classList.remove('active'));
+  document.getElementById('bnav-d-'+key.split('-')[1]).classList.add('active');
+  state.currentScreen = screen;
+}
+
+/* ========== SPLASH ========== */
+setTimeout(()=>{
+  document.getElementById('splash').classList.remove('active');
+  document.getElementById('auth').classList.add('active');
+  state.currentScreen = 'auth';
+}, 3000);
+
+Date.prototype.toHours = function(){return String(this.getHours()).padStart(2,'0')+':'+String(this.getMinutes()).padStart(2,'0')};
+</script>
+</body>
+</html>
